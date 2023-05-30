@@ -46,13 +46,11 @@ Note: currently nested predicate is not supported.
     + windows
     + macos
     + linux
-+ os_version
 + compiler:
     + gcc
     + msvc
     + clang
     + apple_clang
-+ compiler_version
 + libcxx
     + libc++
     + libstdc++
