@@ -51,6 +51,7 @@ Note: currently nested predicate is not supported.
     + gcc
     + msvc
     + clang
+    + apple_clang
 + compiler_version
 + libcxx
     + libc++
