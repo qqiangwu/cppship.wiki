@@ -38,10 +38,6 @@ Note: currently nested predicate is not supported.
 > &nbsp;&nbsp; _ConfigurationPredicate_ (`,` _ConfigurationPredicate_)<sup>\*</sup> `,`<sup>?</sup>
 
 ## Configuration options
-+ arch:
-    + arm
-    + x86
-    + x86_64
 + os:
     + windows
     + macos
@@ -51,6 +47,3 @@ Note: currently nested predicate is not supported.
     + msvc
     + clang
     + apple_clang
-+ libcxx
-    + libc++
-    + libstdc++
