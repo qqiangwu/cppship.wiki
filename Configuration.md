@@ -1,5 +1,25 @@
 This document will explain cppship's configuration system. Actually, things are not fully designed, and are mostly copied from [Rust Cargo](https://doc.rust-lang.org/cargo/reference/config.html).
 
+# Profile
+You can use `[profile]` to configure options for all profile, you can use `[profile.debug]` or `[profile.release]` to configure in debug or release mode. `[profile]` and `[profile.debug]` will be merged in order.
+
+## Options
++ cxxflags: a list
++ linkflags: a list
++ definitions: a list, macro definitions, eg. `["NDEBUG"]`
++ asan: true or false, enable address sanitizer or not, default is false, cannot be combined with tsan
++ tsan: true or false, enable thread sanitizer or not, default is false, cannot be combined with asan or leak
++ ubsan: true or false, enable undefined sanitizer or not, default is false
++ leak: true or false, enable leak sanitizer or not, default is false, cannot be combined with tsan
+
+## Default values
++ `[profile.debug]`
+    + cxxflags: ["-g"]
+    + ubsan: true
++ `[profile.release]`
+    + cxxflags: ["-O3"]
+    + definitions: ["NDEBUG"]
+
 # Conditional configuration
 After making cppship workable in Windows MSVC, I realized that conditional configuration is unavoidable in C++. Now conditional. configuration is accomplished via the following:
 
