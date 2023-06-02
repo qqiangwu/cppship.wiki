@@ -15,10 +15,12 @@ You can use `[profile]` to configure options for all profile, you can use `[prof
 ## Default values
 + `[profile.debug]`
     + cxxflags: ["-g"]
-    + ubsan: true
 + `[profile.release]`
     + cxxflags: ["-O3"]
     + definitions: ["NDEBUG"]
+
+## Special defaults
++ ubsan: if you don't specify it, profile.debug will set it to true. if it is specified in any configuration(including conditional configuration, defaults will not be generated)
 
 # Conditional configuration
 After making cppship workable in Windows MSVC, I realized that conditional configuration is unavoidable in C++. Now conditional. configuration is accomplished via the following:
